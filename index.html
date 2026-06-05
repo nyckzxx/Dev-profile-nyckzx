@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Dev Profile - Nyckzx</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+        :root{ --bg:#0b1220; --card:#0f1724; --muted:#9aa4b2; --text:#e6eef8; --accent:#4f9bff; }
+
+        body{
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .container{ max-width:1100px; }
+
+        /* Navbar escuro e minimalista */
+        .navbar{ background: transparent !important; padding: 1rem 0; }
+        .navbar-brand{ font-weight:600; color:var(--text); }
+        .nav-link{ color:var(--muted) !important; }
+        .nav-link.active{ color:var(--text) !important; font-weight:600; }
+        .navbar-toggler{ border-color: rgba(255,255,255,0.06); }
+        .navbar-toggler-icon{ filter: invert(1) contrast(1.2) brightness(1.6); }
+
+        /* Cards escuros e limpos */
+        .card{
+            border: 1px solid rgba(255,255,255,0.04);
+            background: var(--card);
+            border-radius: 12px;
+            transition: transform .18s ease, box-shadow .18s ease;
+            box-shadow: none;
+            color: var(--text);
+        }
+        .card:hover, .card:focus-within{
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px rgba(2,6,23,0.5);
+            z-index:2;
+        }
+
+        /* Imagens da galeria com tamanho igual */
+        .post-img{
+            width:100%;
+            height:200px;
+            object-fit:cover;
+            display:block;
+            border-top-left-radius:12px;
+            border-top-right-radius:12px;
+        }
+
+        /* Foto de perfil mantém proporção e destaque */
+        aside .rounded-circle{
+            width:130px;
+            height:130px;
+            object-fit:cover;
+            box-shadow: 0 6px 20px rgba(2,6,23,0.6);
+        }
+
+        /* Botões adaptados ao tema escuro */
+        .btn-primary{ background:var(--accent); border-color:transparent; box-shadow:none; color:#071228; }
+        .btn-outline-secondary{ border-color: rgba(255,255,255,0.06); color:var(--muted); background:transparent; }
+
+        .card-body{ padding:0.9rem; }
+
+        /* Subtítulo do perfil: fonte diferente e handle em branco */
+        .profile-subtext{
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: var(--muted);
+            margin-bottom: 0.9rem;
+        }
+
+        .profile-subtext .handle{
+            color: #ffffff;
+            font-weight: 600;
+            margin-right: 6px;
+        }
+
+        h3, .card-title{ color: var(--text); }
+        p, .card-text{ color: var(--muted); }
+
+        @media (max-width:767px){ .post-img{ height:160px; } aside .rounded-circle{ width:110px; height:110px; } }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">Nyckzx</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Perfil</a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Configurações
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Editar Perfil</a></li>
+                            <li><a class="dropdown-item" href="#">Conta</a></li>
+                            <li><a class="dropdown-item" href="#">Privacidade</a></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <a href="#" class="nav-link ms-auto">Sair</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo -->
+    <div class="container my-5">
+        <div class="row">
+
+            <!-- Bio -->
+            <aside class="col-12 col-md-4 order-1 order-lg-2">
+
+                <div class="card p-3 shadow-sm">
+
+                    <div class="d-flex justify-content-center">
+                        <img
+                            src="https://preview.redd.it/learning-that-naoya-wasnt-18-22-but-actually-pushing-30-v0-n0wf6zjmheec1.jpg?width=500&format=pjpg&auto=webp&s=d8c22e05554372e6822a2311feb88a5835599709"
+                            class="rounded-circle img-fluid mb-3"
+                            alt="Naoya"
+                        >
+                    </div>
+
+                    <h3 class="text-center">Nycollas Rodrigues</h3>
+
+                    <p class="text-center profile-subtext">
+                        <span class="handle">@Nyckzx</span>• Desenvolvedor Front-End
+                    </p>
+
+                    <div class="d-flex justify-content-center gap-2">
+                        <button class="btn btn-primary">
+                            Seguir
+                        </button>
+
+                        <button class="btn btn-outline-secondary">
+                            Enviar Mensagem
+                        </button>
+                    </div>
+
+                </div>
+
+            </aside>
+
+            <!-- Galeria -->
+            <main class="col-12 col-md-8 order-2 order-lg-1">
+
+                <div class="row g-3">
+
+                    <div class="col-12 col-md-4">
+                        <div class="card shadow-sm">
+                            <img
+                                src="https://i.pinimg.com/236x/08/e1/bb/08e1bb6ee7246dbdf572eb19e3f4c170.jpg"
+                                    class="card-img-top post-img"
+                                alt="Naoya"
+                            >
+                            <div class="card-body">
+                                <h5 class="card-title">Post 1</h5>
+                                <p class="card-text">Naoya Zenin.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <div class="card shadow-sm">
+                            <img
+                                src="https://comicbook.com/wp-content/uploads/sites/4/2025/12/CB-feature-image-4-1.jpg?w=1024"
+                                    class="card-img-top post-img"
+                                alt="Naoya"
+                            >
+                            <div class="card-body">
+                                <h5 class="card-title">Post 2</h5>
+                                <p class="card-text">Projection Sorcery.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <div class="card shadow-sm">
+                            <img
+                                src="https://preview.redd.it/learning-that-naoya-wasnt-18-22-but-actually-pushing-30-v0-n0wf6zjmheec1.jpg?width=500&format=pjpg&auto=webp&s=d8c22e05554372e6822a2311feb88a5835599709"
+                                    class="card-img-top post-img"
+                                alt="Naoya"
+                            >
+                            <div class="card-body">
+                                <h5 class="card-title">Post 3</h5>
+                                <p class="card-text">Clã Zenin.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <div class="card shadow-sm">
+                            <img
+                                src="https://i.pinimg.com/236x/08/e1/bb/08e1bb6ee7246dbdf572eb19e3f4c170.jpg"
+                                    class="card-img-top post-img"
+                                alt="Naoya"
+                            >
+                            <div class="card-body">
+                                <h5 class="card-title">Post 4</h5>
+                                <p class="card-text">Velocidade absurda.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <div class="card shadow-sm">
+                            <img
+                                src="https://comicbook.com/wp-content/uploads/sites/4/2025/12/CB-feature-image-4-1.jpg?w=1024"
+                                    class="card-img-top post-img"
+                                alt="Naoya"
+                            >
+                            <div class="card-body">
+                                <h5 class="card-title">Post 5</h5>
+                                <p class="card-text">Jujutsu Kaisen.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <div class="card shadow-sm">
+                            <img
+                                src="https://preview.redd.it/learning-that-naoya-wasnt-18-22-but-actually-pushing-30-v0-n0wf6zjmheec1.jpg?width=500&format=pjpg&auto=webp&s=d8c22e05554372e6822a2311feb88a5835599709"
+                                    class="card-img-top post-img"
+                                alt="Naoya"
+                            >
+                            <div class="card-body">
+                                <h5 class="card-title">Post 6</h5>
+                                <p class="card-text">Galeria do Naoya.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </main>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
